@@ -163,3 +163,5 @@ Then open <http://127.0.0.1:8000/> in your browser and sign up to start creating
 - Built during a Django Web Development Internship in Lucknow.
 - UI theme: "Massively" by HTML5 UP.
 - Built with Django, django-crispy-forms, crispy-bootstrap5, and Python-Markdown.
+
+## Made by:- RAVINDRA KR PRIYADARSHI
