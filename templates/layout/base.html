@@ -1,79 +1,75 @@
 {% load static %}
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>static site generator</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="{% static 'css/main.css' %}" />
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-		integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw=="
-		crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<noscript>
-		<link rel="stylesheet" href="{% static 'css/noscript.css' %}" />
-	</noscript>
-	<script src="{% static 'js/jquery.min.js' %}"></script>
-	<script src="{% static '/js/notify.min.js' %}"></script>
-	<title>{% block title %} {% endblock %}</title>
-	<style>
-		.mb-3 {
-			margin-bottom: 1rem;
-		}
-	</style>
-	{% block css %}
-	
-	{% endblock %}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>{% block title %}Static Site Generator{% endblock %}</title>
+    <!-- Tailwind CSS CDN for a modern, clean, minimalist look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static '/js/notify.min.js' %}"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    {% block css %}
+    {% endblock %}
 </head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+    {% include 'includes/notify.html' %}
+    
+    <!-- Navigation Bar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="flex items-center space-x-3">
+                        <div class="bg-indigo-600 text-white p-2 rounded-lg shadow-md">
+                            <i class="fa-solid fa-layer-group text-lg"></i>
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-slate-900">Static<span class="text-indigo-600">Site</span></span>
+                    </a>
+                    <div class="hidden md:flex space-x-1">
+                        {% include 'includes/navigation.html' %}
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if user.is_authenticated %}
+                        <span class="text-sm font-medium text-slate-600">Hi, {{ user.username }}</span>
+                        <a href="{% url 'authen:logout' %}" class="inline-flex items-center px-3 py-2 border border-slate-300 text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition shadow-sm">
+                            <i class="fa-solid fa-right-from-bracket mr-2 text-slate-400"></i> Logout
+                        </a>
+                    {% else %}
+                        <a href="{% url 'authen:login' %}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 transition">Login</a>
+                        <a href="{% url 'authen:register' %}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition">Get Started</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Main Content Wrapper -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block body %}
+        {% endblock body %}
+    </main>
 
-<body class="is-preload">
-	{% include 'includes/notify.html' %}
-	<!-- Scripts -->
-	<div id="wrapper" class="fade-in">
-		<!-- Intro -->
-		<div id="intro">
-			<h1>{{title}}</h1>
-			<p>{{summary}}</p>
-			<ul class="actions">
-				<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-			</ul>
-		</div>
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between text-sm text-slate-500">
+            <p>&copy; 2027 Static Site Generator. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="/" class="hover:text-indigo-600 transition">Home</a>
+                <a href="/about" class="hover:text-indigo-600 transition">About</a>
+            </div>
+        </div>
+    </footer>
 
-		<!-- Header -->
-		<header id="header">
-			<a href="/" class="logo">Staticsite generator</a>
-		</header>
-
-		<!-- Nav -->
-		{% include 'includes/navigation.html' %}
-
-		<div id="main">
-
-			{% block body %}
-
-			{% endblock body %}
-		</div>
-		<!-- Footer -->
-
-
-	</div>
-
-	<script src="{% static '/js/jquery.scrollex.min.js' %}"></script>
-	<script src="{% static '/js/jquery.scrolly.min.js' %}"></script>
-	<script src="{% static '/js/browser.min.js' %}"></script>
-	<script src="{% static '/js/breakpoints.min.js' %}"></script>
-
-	<script src="{% static '/js/util.js' %}"></script>
-	<script src="{% static '/js/main.js' %}"></script>
-	{% block js %}
-	{% endblock %}
-
+    {% block js %}
+    {% endblock %}
 </body>
-
 </html>

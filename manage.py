@@ -3,6 +3,15 @@
 import os
 import sys
 
+# Polyfill for cgi module removed in 3.13+
+import types
+if 'cgi' not in sys.modules:
+    sys.modules['cgi'] = types.ModuleType('cgi')
+    # A basic mock for FieldStorage which is what Django uses
+    class FieldStorage:
+        def __init__(self, *args, **kwargs): pass
+    sys.modules['cgi'].FieldStorage = FieldStorage
+
 
 def main():
     """Run administrative tasks."""

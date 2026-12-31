@@ -1,43 +1,30 @@
-{% extends 'layout\base.html' %}
+{% extends 'layout/base.html' %}
 {% load static %}
+
 {% block body %}
-{% block css %}
-  <style>
-  body{
-    background-color: rgb(7, 7, 7);
-   /*  background-image: url('https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=2000');*/ 
-    background-repeat: no-repeat;
-    background-size: cover ;
-  
-  </style>
-
-  {% endblock %}
-
-<body class="main-layout inner_page">
-   <!-- innva -->
-   <div class="innva">
-      <div class="container">
-         <div class="row d_flex">
-            <div class="col-md-6">
-               <div class="titlepage text_align_left">
-                  <h2>About Us</h2>
-                  <p style="max-width: 940px; padding-top: 2%; font-weight:1000;">A static site generator (SSG) is that type of software's or web sites were you give the content to the web site, and it will provide you a html static site pages as a temples. 
-                     It provides you a html static site page as per the demands of web pages.Static site generators (SSG) do much the same thing. 
-                     They apply data and content to templates, and generate a view of a page which can be served to the visitors of a site.
-                    g:- Hugo,  Sphinex,  Jekyll  etc.
-                    </p>
-               </div>
-            </div>
-            <div class="col-md-6">
-               <div class="innva_img">
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-   <!-- end innva -->
-   <!-- footer -->
-
-
-</body>
+<div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 my-8">
+    <div class="border-b border-slate-200 pb-6 mb-6">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 mb-3">
+            <i class="fa-solid fa-circle-info mr-1.5"></i> Overview
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">About Static Site Generator</h1>
+    </div>
+    
+    <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-6">
+        <p class="text-lg font-medium text-slate-700">
+            A static site generator (SSG) is a software application that takes your content, applies it to templates, and generates clean, lightning-fast HTML pages ready to be served to visitors.
+        </p>
+        <p>
+            Much like popular generators such as Hugo, Sphinx, and Jekyll, our tool allows you to manage templates, write markdown content, and output production-ready static web pages seamlessly.
+        </p>
+        <div class="bg-slate-50 border-l-4 border-indigo-600 p-6 rounded-r-xl my-6">
+            <h3 class="text-slate-900 font-semibold mb-2">Key Features</h3>
+            <ul class="list-disc pl-5 space-y-2 text-slate-600">
+                <li>Simple markdown and template management</li>
+                <li>Dynamic layout generation</li>
+                <li>Instant preview and download capabilities</li>
+            </ul>
+        </div>
+    </div>
+</div>
 {% endblock body %}
